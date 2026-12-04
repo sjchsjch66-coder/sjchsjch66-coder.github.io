@@ -1,28 +1,100 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>江戸と今の探しもの</title><style>
-:root{--ink:#3b3552;--muted:#7d7594;--line:#ece2d6;--bg:#fbf6ee;--pink:#e8557a;--panel:#fff}
-@media (prefers-color-scheme:dark){:root{--ink:#f1ecfb;--muted:#b3aac8;--line:#3d3756;--bg:#211d2e;--pink:#ff8fae;--panel:#2c2740}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;line-height:1.75}
-main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
-header{margin:8px 0 20px}header a{color:var(--pink);text-decoration:none;font-weight:700}
-h1{font-size:1.5rem;margin:.2em 0 .6em}h2{font-size:1.1rem;margin:1.6em 0 .4em}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-dl{margin:0}dt{color:var(--muted);font-size:.85rem;margin-top:12px}dt:first-child{margin-top:0}dd{margin:2px 0 0}
-a{color:var(--pink)}ul{padding-left:1.2em}.muted{color:var(--muted);font-size:.9rem}
-.hero{text-align:center;padding:12px 0 4px}.hero img{width:128px;height:128px;border-radius:28px;box-shadow:0 6px 0 var(--line)}
-.hero .sub{color:var(--pink);font-weight:800;letter-spacing:.2em;font-size:.9rem;margin:14px 0 0}.hero h1{font-size:2rem;margin:.1em 0 .3em}
-.soon{display:inline-block;background:var(--pink);color:#fff;font-weight:800;border-radius:99px;padding:6px 18px;font-size:.9rem;text-decoration:none}
-.feat{padding-left:0;list-style:none}.feat li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
-nav ul{list-style:none;padding:0}nav li{margin:10px 0}nav a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);font-weight:700}
-.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 16px 10px;margin:0 -16px}
-.shots img{width:min(402px,calc(100vw - 56px));height:auto;flex:none;border-radius:18px;scroll-snap-align:center;box-shadow:0 4px 0 var(--line)}
+:root{--ink:#2d2a3a;--muted:#6f6a7d;--bg:#f6efe2;--paper:#fffaf0;--line:#e3d6bf;--ai:#24456e;--shu:#c2412d;--ok:#2f8f6b}
+@media (prefers-color-scheme:dark){:root{--ink:#f2ece0;--muted:#bdb5a6;--bg:#1d1b22;--paper:#29262f;--line:#3d3844;--ai:#9cc0ef;--shu:#ff8c74;--ok:#6fd3a8}}
+@media (prefers-color-scheme:dark){.btn,.cat{color:#1d1b22!important}.card.ok::after{color:#1d1b22}}
+*{box-sizing:border-box}.w{display:inline-block}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.75;word-break:normal;overflow-wrap:anywhere}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header a{color:var(--shu);font-weight:700;text-decoration:none;font-size:.95rem}
+.hero{text-align:center;padding:18px 0 6px}
+.hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 0 var(--line)}
+.cat{display:inline-block;margin:12px 0 0;color:#fff;background:var(--ai);font-weight:800;font-size:.78rem;letter-spacing:.18em;padding:3px 12px;border-radius:4px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.9rem;line-height:1.3;margin:.35em 0 .1em;letter-spacing:.04em}
+.sub{margin:0 0 14px;color:var(--muted);font-weight:700}
+.btn{display:inline-block;background:var(--shu);color:#fff;font-weight:800;border-radius:99px;padding:11px 24px;text-decoration:none}
+h2{font-size:1.12rem;line-height:1.45;margin:0 0 .3em}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin:22px 0}
+.box p{margin:0 0 10px;color:var(--muted);font-size:.93rem}
+.step{display:inline-block;font-family:"Hiragino Mincho ProN",serif;font-weight:800;color:var(--shu);border:2px solid var(--shu);border-radius:6px;padding:0 8px;margin-bottom:8px;font-size:.9rem}
+.cards{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+.card{position:relative;flex:1;max-width:104px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 4px 4px;text-align:center}
+@media (prefers-color-scheme:dark){.card{background:#f6efe2}}
+.card img{width:100%;max-width:72px;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;margin:0 auto}
+.card>span{display:block;font-size:.74rem;font-weight:700;color:#2d2a3a;line-height:1.3;margin-top:4px;min-height:2.6em}
+.card.ok{border-color:var(--ok)}
+.card.ok::after{content:attr(data-ok);position:absolute;inset:30% -6px auto -6px;transform:rotate(-10deg);background:var(--ok);color:#fff;font-weight:800;font-size:.78rem;border-radius:6px;padding:1px 0}
+.scene{position:relative;border-radius:12px;overflow:hidden;touch-action:manipulation;cursor:pointer;border:2px solid var(--line);user-select:none;-webkit-user-select:none}
+.scene img{display:block;width:100%;height:auto;aspect-ratio:1}
+.ring{position:absolute;border:3px solid var(--ok);border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none;animation:pop .35s ease-out}
+.miss{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid rgba(255,255,255,.9);border-radius:50%;pointer-events:none;animation:miss .5s ease-out forwards}
+.glow{position:absolute;border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px var(--shu);animation:glow 1.4s ease-out 2}
+@keyframes pop{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes miss{to{transform:scale(1.8);opacity:0}}
+@keyframes glow{0%{opacity:0;transform:scale(1.8)}40%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.hintb{background:none;border:2px solid var(--ai);color:var(--ai);font-weight:800;border-radius:99px;padding:6px 16px;font-size:.88rem}
+.done{margin:0;font-weight:800;color:var(--ok);min-height:1.5em}
+.lock{display:none}
+.locked .lock{display:flex;align-items:center;justify-content:center;text-align:center;min-height:120px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-weight:700;padding:16px}
+.locked .open{display:none}
+.cmp{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.cmp img{display:block;width:100%;height:auto;aspect-ratio:1}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.cmp .bar::after{content:"⇆";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;color:var(--ai);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.tag{position:absolute;top:8px;background:rgba(36,69,110,.88);color:#fff;font-weight:800;font-size:.82rem;padding:2px 10px;border-radius:4px;pointer-events:none}
+.tag.l{left:8px}.tag.r{right:8px;background:rgba(194,65,45,.9)}
+.feat{list-style:none;padding:0;margin:8px 0 0}
+.feat li{position:relative;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--ai);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.95rem}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 16px 10px;margin:0 -16px}
+.shots img{width:min(300px,calc(100vw - 88px));height:auto;flex:none;border-radius:16px;scroll-snap-align:center;box-shadow:0 4px 0 var(--line)}
+.center{text-align:center;margin:20px 0}
+nav ul{list-style:none;padding:0;margin:28px 0 0}nav li{margin:8px 0}
+nav a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.ring,.miss,.glow{animation:none}.glow{opacity:1}}
 </style></head>
-<body><main><header><a href="../">← 七色パレットゲームズ</a></header><div class="hero"><img src="images/icon.png" alt="アプリアイコン"><p class="sub">パズル</p><h1>江戸と今の探しもの</h1><a class="soon" href="https://apps.apple.com/app/id6828891867">App Store で配信中</a></div><div class="shots"><img src="images/screenshots_ja_01_play.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_02_menu.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_03_now.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_04_night.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_05_info.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_06_shop.png" alt="スクリーンショット" loading="lazy"></div>
-<ul class="feat"><li>江戸の町と今の町、30の場面と夜の10面(ぜんぶで40面)</li><li>時間切れなし。拡大して、自分のペースで探せる</li><li>広告なしは1回の買い切り(サブスクなし)。買うと全画面の広告もヒントの動画もなくなる</li></ul>
-<nav><ul>
-<li><a href="support.html">サポート・お問い合わせ</a></li>
-<li><a href="privacy.html">プライバシーポリシー</a></li>
-<li><a href="tokusho.html">特定商取引法に基づく表記</a></li>
-<li><a href="index_en.html">English</a></li>
-</ul></nav></main></body></html>
+<body><main><header><a href="../">← 七色パレットゲームズ</a></header>
+<div class="hero"><img src="images/icon.png" alt="アプリアイコン"><br><span class="cat">探しもの</span><h1>江戸と今の探しもの</h1><p class="sub"><span class="w">見つけて、</span><span class="w">くらべる。</span></p><a class="btn" href="https://apps.apple.com/app/id6828891867">App Store で配信中</a></div>
+<section class="box" id="c1edo" data-all="江戸で3つ、ぜんぶ見つけた!"><div class="open"><span class="step">一</span><h2><span class="w">まずは</span><span class="w">江戸の川べりで、</span><span class="w">3つ</span><span class="w">さがしてみて</span></h2><p><span class="w">絵を</span><span class="w">タップ。</span><span class="w">見つけたら、</span><span class="w">しるしが</span><span class="w">つきます。</span></p><div class="cards"><div class="card" data-ok="みつけた!"><img src="images/lp_c1edo_card5.webp" alt="" width="72" height="72"><span>和傘</span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1edo_card7.webp" alt="" width="72" height="72"><span>大根</span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1edo_card0.webp" alt="" width="72" height="72"><span><span class="w">波模様の</span><span class="w">のれん</span></span></div></div><div class="scene"><img src="images/lp_c1edo.webp" alt="江戸の川べりの町の絵" width="1000" height="1000"></div><div class="row"><p class="done" aria-live="polite"></p><button class="hintb" type="button">ヒント</button></div></div></section>
+<section class="box locked" id="c1now" data-all="今の町でも、ぜんぶ見つけた!"><div class="lock"><p style="margin:0"><span class="w">江戸で3つ</span><span class="w">見つけると、</span><span class="w">ここが</span><span class="w">ひらきます</span></p></div><div class="open"><span class="step">二</span><h2><span class="w">同じ川べりの</span><span class="w">「今」が</span><span class="w">ひらきました</span></h2><p><span class="w">こんどは</span><span class="w">今の町で、</span><span class="w">3つ。</span></p><div class="cards"><div class="card" data-ok="みつけた!"><img src="images/lp_c1now_card3.webp" alt="" width="72" height="72"><span>赤いポスト</span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1now_card10.webp" alt="" width="72" height="72"><span><span class="w">カーブ</span><span class="w">ミラー</span></span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1now_card2.webp" alt="" width="72" height="72"><span>釣り竿</span></div></div><div class="scene"><img src="images/lp_c1now.webp" alt="今の川べりの町の絵" width="1000" height="1000"></div><div class="row"><p class="done" aria-live="polite"></p><button class="hintb" type="button">ヒント</button></div></div></section>
+<section class="box"><span class="step">三</span><h2><span class="w">江戸と今を、</span><span class="w">くらべてみよう</span></h2><p><span class="w">まん中の線を</span><span class="w">左右に</span><span class="w">動かしてね。</span><span class="w">同じ川べりの、</span><span class="w">むかしと今です。</span></p>
+<div class="cmp"><img src="images/lp_c1edo.webp" alt="江戸の川べりの町の絵" width="1000" height="1000" loading="lazy"><img class="top" src="images/lp_c1now.webp" alt="今の川べりの町の絵" width="1000" height="1000" loading="lazy"><div class="bar"></div><span class="tag l">江戸</span><span class="tag r">今</span><input type="range" min="0" max="100" value="50" aria-label="江戸 / 今"></div></section>
+<h2>ゲームでは</h2><ul class="feat"><li><span class="w">江戸の町と</span><span class="w">今の町、</span><span class="w">30の場面と</span><span class="w">夜の10面</span><span class="w">(ぜんぶで40面)</span></li><li><span class="w">時間切れなし。</span><span class="w">拡大して、</span><span class="w">自分のペースで</span><span class="w">探せる</span></li><li><span class="w">広告なしは</span><span class="w">1回の</span><span class="w">買い切り</span><span class="w">(サブスクなし)。</span><span class="w">買うと</span><span class="w">全画面の広告も</span><span class="w">ヒントの動画も</span><span class="w">なくなる</span></li></ul>
+<h2 style="margin-top:22px">ゲームの画面</h2><div class="shots"><img src="images/screenshots_ja_01_play.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_02_menu.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_03_now.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_04_night.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_05_info.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_06_shop.png" alt="スクリーンショット" loading="lazy"></div>
+<p class="center"><a class="btn" href="https://apps.apple.com/app/id6828891867"><span class="w">ゲームで</span><span class="w">続きをさがす</span></a></p>
+<nav><ul><li><a href="support.html">サポート・お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li><li><a href="tokusho.html">特定商取引法に基づく表記</a></li><li><a href="index_en.html">English</a></li></ul></nav></main>
+<script>
+(function(){
+var D={"c1edo": [{"b": [0.1392, 0.5317, 0.2368, 0.6099]}, {"b": [0.8906, 0.6685, 0.9956, 0.7466]}, {"b": [0.6436, 0.2314, 0.7095, 0.3618]}], "c1now": [{"b": [0.6758, 0.4023, 0.7451, 0.5]}, {"b": [0.2793, 0.3701, 0.3359, 0.46]}, {"b": [0.1191, 0.5312, 0.2705, 0.7285]}]}, L="ja";
+function setup(id, next){
+  var box=document.getElementById(id), sc=box.querySelector('.scene'), its=D[id], got=0;
+  var cards=box.querySelectorAll('.card');
+  function mark(i){
+    var b=its[i].b, r=document.createElement('div'); r.className='ring';
+    var px=.012; r.style.left=((b[0]-px)*100)+'%'; r.style.top=((b[1]-px)*100)+'%';
+    r.style.width=((b[2]-b[0]+2*px)*100)+'%'; r.style.height=((b[3]-b[1]+2*px)*100)+'%'; sc.appendChild(r);
+  }
+  sc.addEventListener('click',function(e){
+    var rc=sc.getBoundingClientRect(), x=(e.clientX-rc.left)/rc.width, y=(e.clientY-rc.top)/rc.height, hit=-1;
+    its.forEach(function(it,i){ if(it.f) return; var b=it.b, pw=Math.max(.035,(b[2]-b[0])*.25), ph=Math.max(.035,(b[3]-b[1])*.25);
+      if(x>b[0]-pw&&x<b[2]+pw&&y>b[1]-ph&&y<b[3]+ph) hit=i; });
+    if(hit<0){ var m=document.createElement('div'); m.className='miss'; m.style.left=(x*100)+'%'; m.style.top=(y*100)+'%'; sc.appendChild(m); setTimeout(function(){m.remove()},600); return; }
+    its[hit].f=1; got++; mark(hit); cards[hit].classList.add('ok');
+    if(got===its.length){ box.querySelector('.done').textContent=box.dataset.all; box.querySelector('.hintb').style.visibility='hidden';
+      if(next){ var n=document.getElementById(next); n.classList.remove('locked'); setTimeout(function(){n.scrollIntoView({behavior:'smooth',block:'start'})},700); } }
+  });
+  box.querySelector('.hintb').addEventListener('click',function(){
+    for(var i=0;i<its.length;i++){ if(!its[i].f){ var b=its[i].b, g=document.createElement('div'); g.className='glow';
+      var cx=(b[0]+b[2])/2, cy=(b[1]+b[3])/2, s=Math.max(b[2]-b[0],b[3]-b[1])*1.9;
+      g.style.left=((cx-s/2)*100)+'%'; g.style.top=((cy-s/2)*100)+'%'; g.style.width=(s*100)+'%'; g.style.height=(s*100)+'%';
+      sc.appendChild(g); setTimeout(function(){g.remove()},3000); break; } }
+  });
+}
+setup('c1edo','c1now'); setup('c1now',null);
+var cmp=document.querySelector('.cmp'), rg=cmp.querySelector('input');
+rg.addEventListener('input',function(){ cmp.style.setProperty('--x',rg.value+'%'); });
+})();
+</script></body></html>
