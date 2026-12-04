@@ -38,7 +38,7 @@ h2{font-size:1.12rem;line-height:1.45;margin:0 0 .3em}
 .done{margin:0;font-weight:800;color:var(--ok);min-height:1.5em}
 .lock{display:none}
 .locked .lock{display:flex;align-items:center;justify-content:center;text-align:center;min-height:120px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-weight:700;padding:16px}
-.locked .open{display:none}
+.locked .open{display:none!important}
 .cmp{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
 .cmp img{display:block;width:100%;height:auto;aspect-ratio:1}
 .cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
@@ -54,13 +54,35 @@ h2{font-size:1.12rem;line-height:1.45;margin:0 0 .3em}
 .center{text-align:center;margin:20px 0}
 nav ul{list-style:none;padding:0;margin:28px 0 0}nav li{margin:8px 0}
 nav a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+/* 12/4 夜 パソコン: 絵を大きく(オーナー「PCだと中央によってしまっていてもったいない」)。左に問いとカード・右に大きな絵 */
+@media (min-width:900px){
+main{max-width:1180px;padding:24px 32px 64px}
+.hero{padding-top:28px}
+.box{padding:24px 26px}
+.box .open,.box.cmpbox{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:32px;align-items:start}
+.box .open>.scene,.box.cmpbox>.cmp{grid-column:2;grid-row:1 / span 6}
+.box .open>*:not(.scene),.box.cmpbox>*:not(.cmp){grid-column:1}
+.box .open>.scene,.box.cmpbox>.cmp{max-width:760px;width:100%;justify-self:center}
+.cards{flex-direction:column;align-items:stretch;gap:10px;margin-top:14px}
+.card{max-width:none;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px}
+.card img{width:64px;max-width:64px;margin:0}
+.card>span{font-size:.95rem;margin:0;min-height:0}
+.card.ok::after{inset:auto 8px auto auto;top:50%;transform:translateY(-50%) rotate(-8deg);padding:1px 10px}
+.row{flex-direction:column;align-items:flex-start}
+.step{justify-self:start}
+.locked .lock{min-height:200px}
+h2{font-size:1.25rem}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feat li{margin:0}
+.shots img{width:300px}
+nav ul{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}nav li{margin:0}
+}
 @media (prefers-reduced-motion:reduce){.ring,.miss,.glow{animation:none}.glow{opacity:1}}
 </style></head>
 <body><main><header><a href="../">← Nanairo Palette Games</a></header>
 <div class="hero"><img src="images/icon.png" alt="App icon"><br><span class="cat">HIDDEN OBJECTS</span><h1>Edo &amp; Now: Hidden Objects</h1><p class="sub">Find it. Then compare.</p><a class="btn" href="https://apps.apple.com/app/id6828891867">Download on the App Store</a></div>
 <section class="box" id="c1edo" data-all="You found all 3 in Edo!"><div class="open"><span class="step">1</span><h2>Start by the river in old Edo. Find these 3.</h2><p>Tap the picture. A mark appears when you find one.</p><div class="cards"><div class="card" data-ok="Found!"><img src="images/lp_c1edo_card5.webp" alt="" width="72" height="72"><span>Paper umbrella</span></div><div class="card" data-ok="Found!"><img src="images/lp_c1edo_card7.webp" alt="" width="72" height="72"><span>White radishes</span></div><div class="card" data-ok="Found!"><img src="images/lp_c1edo_card0.webp" alt="" width="72" height="72"><span>Wave pattern curtain</span></div></div><div class="scene"><img src="images/lp_c1edo.webp" alt="A riverside town in old Edo" width="1000" height="1000"></div><div class="row"><p class="done" aria-live="polite"></p><button class="hintb" type="button">Hint</button></div></div></section>
 <section class="box locked" id="c1now" data-all="You found all 3 today, too!"><div class="lock"><p style="margin:0">Find all 3 in Edo to open this</p></div><div class="open"><span class="step">2</span><h2>The same riverside, today, is open now</h2><p>Now find 3 more in the modern town.</p><div class="cards"><div class="card" data-ok="Found!"><img src="images/lp_c1now_card3.webp" alt="" width="72" height="72"><span>Red mailbox</span></div><div class="card" data-ok="Found!"><img src="images/lp_c1now_card10.webp" alt="" width="72" height="72"><span>Road mirror</span></div><div class="card" data-ok="Found!"><img src="images/lp_c1now_card2.webp" alt="" width="72" height="72"><span>Fishing rod</span></div></div><div class="scene"><img src="images/lp_c1now.webp" alt="The same riverside town today" width="1000" height="1000"></div><div class="row"><p class="done" aria-live="polite"></p><button class="hintb" type="button">Hint</button></div></div></section>
-<section class="box"><span class="step">3</span><h2>Compare Edo and Now</h2><p>Drag the line left and right. The same riverside, then and now.</p>
+<section class="box cmpbox"><span class="step">3</span><h2>Compare Edo and Now</h2><p>Drag the line left and right. The same riverside, then and now.</p>
 <div class="cmp"><img src="images/lp_c1edo.webp" alt="A riverside town in old Edo" width="1000" height="1000" loading="lazy"><img class="top" src="images/lp_c1now.webp" alt="The same riverside town today" width="1000" height="1000" loading="lazy"><div class="bar"></div><span class="tag l">Edo</span><span class="tag r">Now</span><input type="range" min="0" max="100" value="50" aria-label="Edo / Now"></div></section>
 <h2>In the game</h2><ul class="feat"><li>30 hand-picked scenes of old and new towns in Japan and beyond, plus 10 night scenes (40 in all)</li><li>No timer. Zoom in and search at your own pace</li><li>Remove Ads is a one-time purchase (no subscription). It removes full-screen ads and hint videos</li></ul>
 <h2 style="margin-top:22px">Screenshots</h2><div class="shots"><img src="images/screenshots_en_01_play.png" alt="Screenshot" loading="lazy"><img src="images/screenshots_en_02_menu.png" alt="Screenshot" loading="lazy"><img src="images/screenshots_en_03_now.png" alt="Screenshot" loading="lazy"><img src="images/screenshots_en_04_night.png" alt="Screenshot" loading="lazy"><img src="images/screenshots_en_05_info.png" alt="Screenshot" loading="lazy"><img src="images/screenshots_en_06_shop.png" alt="Screenshot" loading="lazy"></div>

@@ -38,7 +38,7 @@ h2{font-size:1.12rem;line-height:1.45;margin:0 0 .3em}
 .done{margin:0;font-weight:800;color:var(--ok);min-height:1.5em}
 .lock{display:none}
 .locked .lock{display:flex;align-items:center;justify-content:center;text-align:center;min-height:120px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-weight:700;padding:16px}
-.locked .open{display:none}
+.locked .open{display:none!important}
 .cmp{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
 .cmp img{display:block;width:100%;height:auto;aspect-ratio:1}
 .cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
@@ -54,13 +54,35 @@ h2{font-size:1.12rem;line-height:1.45;margin:0 0 .3em}
 .center{text-align:center;margin:20px 0}
 nav ul{list-style:none;padding:0;margin:28px 0 0}nav li{margin:8px 0}
 nav a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+/* 12/4 夜 パソコン: 絵を大きく(オーナー「PCだと中央によってしまっていてもったいない」)。左に問いとカード・右に大きな絵 */
+@media (min-width:900px){
+main{max-width:1180px;padding:24px 32px 64px}
+.hero{padding-top:28px}
+.box{padding:24px 26px}
+.box .open,.box.cmpbox{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:32px;align-items:start}
+.box .open>.scene,.box.cmpbox>.cmp{grid-column:2;grid-row:1 / span 6}
+.box .open>*:not(.scene),.box.cmpbox>*:not(.cmp){grid-column:1}
+.box .open>.scene,.box.cmpbox>.cmp{max-width:760px;width:100%;justify-self:center}
+.cards{flex-direction:column;align-items:stretch;gap:10px;margin-top:14px}
+.card{max-width:none;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px}
+.card img{width:64px;max-width:64px;margin:0}
+.card>span{font-size:.95rem;margin:0;min-height:0}
+.card.ok::after{inset:auto 8px auto auto;top:50%;transform:translateY(-50%) rotate(-8deg);padding:1px 10px}
+.row{flex-direction:column;align-items:flex-start}
+.step{justify-self:start}
+.locked .lock{min-height:200px}
+h2{font-size:1.25rem}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feat li{margin:0}
+.shots img{width:300px}
+nav ul{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}nav li{margin:0}
+}
 @media (prefers-reduced-motion:reduce){.ring,.miss,.glow{animation:none}.glow{opacity:1}}
 </style></head>
 <body><main><header><a href="../">← 七色パレットゲームズ</a></header>
 <div class="hero"><img src="images/icon.png" alt="アプリアイコン"><br><span class="cat">探しもの</span><h1>江戸と今の探しもの</h1><p class="sub"><span class="w">見つけて、</span><span class="w">くらべる。</span></p><a class="btn" href="https://apps.apple.com/app/id6828891867">App Store で配信中</a></div>
 <section class="box" id="c1edo" data-all="江戸で3つ、ぜんぶ見つけた!"><div class="open"><span class="step">一</span><h2><span class="w">まずは</span><span class="w">江戸の川べりで、</span><span class="w">3つ</span><span class="w">さがしてみて</span></h2><p><span class="w">絵を</span><span class="w">タップ。</span><span class="w">見つけたら、</span><span class="w">しるしが</span><span class="w">つきます。</span></p><div class="cards"><div class="card" data-ok="みつけた!"><img src="images/lp_c1edo_card5.webp" alt="" width="72" height="72"><span>和傘</span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1edo_card7.webp" alt="" width="72" height="72"><span>大根</span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1edo_card0.webp" alt="" width="72" height="72"><span><span class="w">波模様の</span><span class="w">のれん</span></span></div></div><div class="scene"><img src="images/lp_c1edo.webp" alt="江戸の川べりの町の絵" width="1000" height="1000"></div><div class="row"><p class="done" aria-live="polite"></p><button class="hintb" type="button">ヒント</button></div></div></section>
 <section class="box locked" id="c1now" data-all="今の町でも、ぜんぶ見つけた!"><div class="lock"><p style="margin:0"><span class="w">江戸で3つ</span><span class="w">見つけると、</span><span class="w">ここが</span><span class="w">ひらきます</span></p></div><div class="open"><span class="step">二</span><h2><span class="w">同じ川べりの</span><span class="w">「今」が</span><span class="w">ひらきました</span></h2><p><span class="w">こんどは</span><span class="w">今の町で、</span><span class="w">3つ。</span></p><div class="cards"><div class="card" data-ok="みつけた!"><img src="images/lp_c1now_card3.webp" alt="" width="72" height="72"><span>赤いポスト</span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1now_card10.webp" alt="" width="72" height="72"><span><span class="w">カーブ</span><span class="w">ミラー</span></span></div><div class="card" data-ok="みつけた!"><img src="images/lp_c1now_card2.webp" alt="" width="72" height="72"><span>釣り竿</span></div></div><div class="scene"><img src="images/lp_c1now.webp" alt="今の川べりの町の絵" width="1000" height="1000"></div><div class="row"><p class="done" aria-live="polite"></p><button class="hintb" type="button">ヒント</button></div></div></section>
-<section class="box"><span class="step">三</span><h2><span class="w">江戸と今を、</span><span class="w">くらべてみよう</span></h2><p><span class="w">まん中の線を</span><span class="w">左右に</span><span class="w">動かしてね。</span><span class="w">同じ川べりの、</span><span class="w">むかしと今です。</span></p>
+<section class="box cmpbox"><span class="step">三</span><h2><span class="w">江戸と今を、</span><span class="w">くらべてみよう</span></h2><p><span class="w">まん中の線を</span><span class="w">左右に</span><span class="w">動かしてね。</span><span class="w">同じ川べりの、</span><span class="w">むかしと今です。</span></p>
 <div class="cmp"><img src="images/lp_c1edo.webp" alt="江戸の川べりの町の絵" width="1000" height="1000" loading="lazy"><img class="top" src="images/lp_c1now.webp" alt="今の川べりの町の絵" width="1000" height="1000" loading="lazy"><div class="bar"></div><span class="tag l">江戸</span><span class="tag r">今</span><input type="range" min="0" max="100" value="50" aria-label="江戸 / 今"></div></section>
 <h2>ゲームでは</h2><ul class="feat"><li><span class="w">江戸の町と</span><span class="w">今の町、</span><span class="w">30の場面と</span><span class="w">夜の10面</span><span class="w">(ぜんぶで40面)</span></li><li><span class="w">時間切れなし。</span><span class="w">拡大して、</span><span class="w">自分のペースで</span><span class="w">探せる</span></li><li><span class="w">広告なしは</span><span class="w">1回の</span><span class="w">買い切り</span><span class="w">(サブスクなし)。</span><span class="w">買うと</span><span class="w">全画面の広告も</span><span class="w">ヒントの動画も</span><span class="w">なくなる</span></li></ul>
 <h2 style="margin-top:22px">ゲームの画面</h2><div class="shots"><img src="images/screenshots_ja_01_play.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_02_menu.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_03_now.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_04_night.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_05_info.png" alt="スクリーンショット" loading="lazy"><img src="images/screenshots_ja_06_shop.png" alt="スクリーンショット" loading="lazy"></div>
